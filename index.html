@@ -1230,7 +1230,6 @@
       .catalog-wrapper { padding: 22px 18px 52px; }
       .top-bar { font-size: 10px; padding: 7px 16px; gap: 14px; }
       header { padding: 6px 18px; }
-      .main-nav { display: none; }
       .footer-grid { grid-template-columns: 1fr; gap: 28px; }
       footer { padding: 38px 18px 20px; }
       .whatsapp-float { bottom: 20px; right: 16px; }
@@ -2042,6 +2041,31 @@
     .main-nav a svg { color: var(--dorado-dark); }
     .main-nav .nav-right { margin-left: auto; }
 
+    /* Menú principal más grande y legible */
+    .main-nav { gap: 2px; padding: 4px 22px; }
+    .main-nav a { font-size: 16.5px; font-weight: 600; padding: 12px 14px 10px; color: var(--negro); }
+    .main-nav a.cat-on { color: var(--bordo); border-color: var(--dorado); }
+    .main-nav a.nav-oficina {
+      margin: 0 6px;
+      padding: 9px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--bordo);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(65,32,66,.22);
+    }
+    .main-nav a.nav-oficina:hover { background: var(--dorado-dark); color: #fff; }
+    .cat-section { scroll-margin-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
+    html { scroll-padding-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
+
+    /* Bloque "¿Para tu casa o para tu oficina?" debajo del carrusel */
+    .lines-section { padding-top: 40px; padding-bottom: 48px; }
+    @media (max-width: 680px) { .lines-section { padding-top: 28px; padding-bottom: 36px; } }
+
+    /* Pestañas de viandas con una línea que explica cada opción */
+    .vp-tab { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; }
+    .vp-tab small { font-size: 11.5px; font-weight: 500; opacity: .72; margin-top: 2px; }
+
     /* Logo vectorial en footer, viandas y menú */
     .footer-logo svg { width: 104px; height: 104px; display: block; --logo-main: var(--crema); }
     .vp-logo { width: 52px; height: 52px; display: block; }
@@ -2118,7 +2142,10 @@
       .brand-text { display: none; }
     }
     @media (max-width: 680px) {
-      .main-nav { display: none; }
+      .main-nav { display: flex; padding: 2px 10px; }
+      .main-nav a { font-size: 15px; padding: 11px 10px 9px; }
+      .main-nav a.nav-oficina { padding: 8px 14px; order: -1; margin-left: 0; }
+      .main-nav .nav-right { margin-left: 0; }
       .menu-btn { display: flex; }
       .header-main { flex-wrap: wrap; gap: 10px 12px; padding: 10px 16px 12px; }
       .brand { margin-right: auto; }
@@ -2760,12 +2787,12 @@
 <!-- ─── VIANDAS CORPO ─────────────────────────────────── -->
 <div class="vianda-page" id="viandaCorpoPage">
   <header class="vp-header">
-    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Mercado</span></button>
+    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Volver</span></button>
     <svg class="vp-logo" viewBox="0 0 200 200" role="img" aria-label="Daily M"><use href="#logo-mark"/></svg>
     <nav class="vp-tabs">
-      <button class="vp-tab active" onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
-      <button class="vp-tab" onclick="abrirViandaPage('viandaPlusPage')">Vianda Plus</button>
-      <button class="vp-tab" onclick="abrirViandaPage('viandaAltaGamaPage')">Vianda Alta Gama</button>
+      <button class="vp-tab active" onclick="abrirViandaPage('viandaCorpoPage')"><span class="vp-tab-name">Vianda Corpo</span><small>Un plato distinto cada día</small></button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaPlusPage')"><span class="vp-tab-name">Vianda Plus</span><small>Comida simple y real</small></button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaAltaGamaPage')"><span class="vp-tab-name">Vianda Alta Gama</span><small>Platos de autor</small></button>
     </nav>
     <button class="vp-cta" onclick="contactarWhatsApp('Viandas Corpo')"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.01 22C17.53 22 22 17.52 22 12S17.53 2 12.01 2zm0 18.06c-1.66 0-3.2-.47-4.5-1.28l-.32-.19-3 .79.8-2.93-.21-.3A7.98 7.98 0 014.02 12c0-4.42 3.6-8 8-8 4.4 0 8 3.58 8 8s-3.6 8.06-8.01 8.06zm4.4-5.98c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.62.79-.77.96-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg><span>Consultar</span></button>
   </header>
@@ -2825,12 +2852,12 @@
 <!-- ─── VIANDAS PLUS ──────────────────────────────────── -->
 <div class="vianda-page" id="viandaPlusPage">
   <header class="vp-header">
-    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Mercado</span></button>
+    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Volver</span></button>
     <svg class="vp-logo" viewBox="0 0 200 200" role="img" aria-label="Daily M"><use href="#logo-mark"/></svg>
     <nav class="vp-tabs">
-      <button class="vp-tab" onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
-      <button class="vp-tab active" onclick="abrirViandaPage('viandaPlusPage')">Vianda Plus</button>
-      <button class="vp-tab" onclick="abrirViandaPage('viandaAltaGamaPage')">Vianda Alta Gama</button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaCorpoPage')"><span class="vp-tab-name">Vianda Corpo</span><small>Un plato distinto cada día</small></button>
+      <button class="vp-tab active" onclick="abrirViandaPage('viandaPlusPage')"><span class="vp-tab-name">Vianda Plus</span><small>Comida simple y real</small></button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaAltaGamaPage')"><span class="vp-tab-name">Vianda Alta Gama</span><small>Platos de autor</small></button>
     </nav>
     <button class="vp-cta" onclick="contactarWhatsApp('Viandas Plus')"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.01 22C17.53 22 22 17.52 22 12S17.53 2 12.01 2zm0 18.06c-1.66 0-3.2-.47-4.5-1.28l-.32-.19-3 .79.8-2.93-.21-.3A7.98 7.98 0 014.02 12c0-4.42 3.6-8 8-8 4.4 0 8 3.58 8 8s-3.6 8.06-8.01 8.06zm4.4-5.98c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.62.79-.77.96-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg><span>Consultar</span></button>
   </header>
@@ -2858,12 +2885,12 @@
 <!-- ─── VIANDAS ALTA GAMA ─────────────────────────────── -->
 <div class="vianda-page" id="viandaAltaGamaPage">
   <header class="vp-header">
-    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Mercado</span></button>
+    <button class="vp-back" onclick="cerrarViandaPage()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Volver</span></button>
     <svg class="vp-logo" viewBox="0 0 200 200" role="img" aria-label="Daily M"><use href="#logo-mark"/></svg>
     <nav class="vp-tabs">
-      <button class="vp-tab" onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
-      <button class="vp-tab" onclick="abrirViandaPage('viandaPlusPage')">Vianda Plus</button>
-      <button class="vp-tab active" onclick="abrirViandaPage('viandaAltaGamaPage')">Vianda Alta Gama</button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaCorpoPage')"><span class="vp-tab-name">Vianda Corpo</span><small>Un plato distinto cada día</small></button>
+      <button class="vp-tab" onclick="abrirViandaPage('viandaPlusPage')"><span class="vp-tab-name">Vianda Plus</span><small>Comida simple y real</small></button>
+      <button class="vp-tab active" onclick="abrirViandaPage('viandaAltaGamaPage')"><span class="vp-tab-name">Vianda Alta Gama</span><small>Platos de autor</small></button>
     </nav>
     <button class="vp-cta" onclick="contactarWhatsApp('Viandas Alta Gama')"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.01 22C17.53 22 22 17.52 22 12S17.53 2 12.01 2zm0 18.06c-1.66 0-3.2-.47-4.5-1.28l-.32-.19-3 .79.8-2.93-.21-.3A7.98 7.98 0 014.02 12c0-4.42 3.6-8 8-8 4.4 0 8 3.58 8 8s-3.6 8.06-8.01 8.06zm4.4-5.98c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.62.79-.77.96-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg><span>Consultar</span></button>
   </header>
@@ -2926,7 +2953,7 @@
     </button>
     <a href="#inicio" class="brand" aria-label="Daily M — ir al inicio">
       <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <span class="brand-text"><strong>Daily M</strong><span>Viandas Corpo &amp; Mercado</span></span>
+      <span class="brand-text"><strong>Daily M</strong><span>Platos para tu casa · Viandas para tu oficina</span></span>
     </a>
     <!-- ─── BUSCADOR DE PLATOS ──────────────────────────────── -->
     <label class="header-search">
@@ -2941,13 +2968,16 @@
       </button>
     </div>
   </div>
-  <!-- Secciones de Daily M: siempre visibles debajo del header -->
+  <!-- Menú principal: categorías + viandas + eventos (siempre visible, también en celular) -->
   <nav class="main-nav" aria-label="Secciones">
-    <a href="#catalogo" class="active">Mercado</a>
-    <a href="#" onclick="abrirViandaPage('viandaCorpoPage'); return false;">Viandas Corpo</a>
-    <a href="#" onclick="abrirViandaPage('viandaPlusPage'); return false;">Vianda Plus</a>
-    <a href="#" onclick="abrirViandaPage('viandaAltaGamaPage'); return false;">Vianda Alta Gama</a>
-    <a href="https://marianapages.com/" target="_blank" rel="noopener">Mariana Pagés · Eventos <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a href="#" data-cat="todos" class="cat-on" onclick="menuIrA('todos'); return false;">Todo el menú</a>
+    <a href="#" data-cat="calientes" onclick="menuIrA('calientes'); return false;">Platos Calientes</a>
+    <a href="#" data-cat="entradas" onclick="menuIrA('entradas'); return false;">Entradas</a>
+    <a href="#" data-cat="fuentes" onclick="menuIrA('fuentes'); return false;">Fuentes para tu Evento</a>
+    <a href="#" data-cat="fondue" onclick="menuIrA('fondue'); return false;">Fondue</a>
+    <a href="#" data-cat="postres" onclick="menuIrA('postres'); return false;">Postres</a>
+    <a href="#" class="nav-oficina" onclick="abrirViandaPage('viandaCorpoPage'); return false;">Viandas para oficinas</a>
+    <a href="https://marianapages.com/" target="_blank" rel="noopener">Eventos <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     <a href="#contacto" class="nav-right">Contacto</a>
   </nav>
 </header>
@@ -3010,53 +3040,23 @@
   <div class="carousel-dots" id="carouselDots"></div>
 </section>
 
-<!-- ─── PLATOS DESTACADOS (cinta en movimiento) ─────────── -->
-<section class="dish-strip" aria-label="Platos destacados">
-  <span class="wm-label">Platos<br>destacados</span>
-  <div class="wm-viewport">
-    <div class="wm-track" id="dishMarquee"></div>
-  </div>
-</section>
-
-<!-- ─── FILTROS DE CATEGORÍA ───────────────────────────── -->
-<section class="section-filters" id="catalogo">
-  <h2 class="filters-title">Elegí por categoría</h2>
-  <div class="filter-pills" id="filterPills">
-    <button class="filter-pill active" data-cat="todos" onclick="setFilter('todos')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11a7 7 0 0114 0M12 4v0M2 15h20"/></svg>Todos</button>
-    <button class="filter-pill" data-cat="calientes" onclick="setFilter('calientes')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 01-5 5H9a5 5 0 01-5-5v-3zM20 13h2M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/></svg>Platos Calientes</button>
-    <button class="filter-pill" data-cat="entradas" onclick="setFilter('entradas')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Entradas</button>
-    <button class="filter-pill" data-cat="fuentes" onclick="setFilter('fuentes')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h20M4 14a8 8 0 0116 0M12 6V4M3 18h18"/></svg>Fuentes para tu Evento</button>
-    <button class="filter-pill" data-cat="fondue" onclick="setFilter('fondue')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14l-1.5 8a2 2 0 01-2 1.6h-7a2 2 0 01-2-1.6L5 10zM9 10l4-7M15 10l-1-7"/></svg>Fondue</button>
-    <button class="filter-pill" data-cat="postres" onclick="setFilter('postres')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-6H4v6zM6 14v-3h12v3M9 11V8M15 11V8M12 11V6"/></svg>Postres</button>
-    <button class="filter-pill cat-btn-mp" onclick="window.open('https://marianapages.com/', '_blank')">
-      <img class="cat-btn-mp-logo" data-foto="Fotos Final/mp.jpg" alt="">
-      Mariana Pagés
-    </button>
-  </div>
-</section>
-
-<!-- ─── CATALOG ───────────────────────────────────────── -->
-<div class="catalog-wrapper">
-  <div id="catalog"></div>
-</div>
-
 <!-- ─── LÍNEAS DE DAILY M ──────────────────────────────── -->
 <!-- Si agregás una categoría nueva al catálogo (ALL_CATS/CAT_LABELS), sumala también en el panel "Mercado" -->
 <section class="lines-section" id="lineas">
   <div class="lines-head">
-    <h2 class="filters-title">Todo Daily M en un solo lugar</h2>
+    <h2 class="filters-title">¿Para tu casa o para tu oficina?</h2>
     <p>Elegí cómo querés disfrutar nuestra cocina.</p>
   </div>
   <div class="lines-panels">
-    <article class="wp-panel" tabindex="0" role="link" aria-label="Mercado"
+    <article class="wp-panel" tabindex="0" role="link" aria-label="Platos para tu casa"
              onclick="if (!event.target.closest('button, a')) { document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }) }"
              onkeydown="if (event.key === 'Enter' && event.target === this) { document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }) }">
       <div class="wp-photos" data-set="mercado"></div>
       <div class="wp-shade"></div>
       <span class="wp-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       <div class="wp-body">
-        <span class="wp-eyebrow">Para tu casa</span>
-        <h3 class="wp-title">Mercado</h3>
+        <span class="wp-eyebrow">Pedí por plato</span>
+        <h3 class="wp-title">Platos para tu casa</h3>
         <p class="wp-sub">La comida real que estabas necesitando para tu casa.</p>
         <div class="wp-links">
           <button onclick="scrollToCat('calientes')">Platos Calientes</button>
@@ -3068,15 +3068,15 @@
       </div>
     </article>
 
-    <article class="wp-panel" tabindex="0" role="link" aria-label="Viandas Corpo"
+    <article class="wp-panel" tabindex="0" role="link" aria-label="Viandas para oficinas"
              onclick="if (!event.target.closest('button, a')) { abrirViandaPage('viandaCorpoPage') }"
              onkeydown="if (event.key === 'Enter' && event.target === this) { abrirViandaPage('viandaCorpoPage') }">
       <div class="wp-photos" data-set="corpo"></div>
       <div class="wp-shade"></div>
       <span class="wp-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       <div class="wp-body">
-        <span class="wp-eyebrow">Para tu oficina</span>
-        <h3 class="wp-title">Viandas Corpo</h3>
+        <span class="wp-eyebrow">Menú semanal</span>
+        <h3 class="wp-title">Viandas para oficinas</h3>
         <p class="wp-sub">Una nueva manera de comer todos los días.</p>
         <div class="wp-links">
           <button onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
@@ -3105,6 +3105,19 @@
   </div>
 </section>
 
+<!-- ─── PLATOS DESTACADOS (cinta en movimiento) ─────────── -->
+<section class="dish-strip" aria-label="Platos destacados">
+  <span class="wm-label">Platos<br>destacados</span>
+  <div class="wm-viewport">
+    <div class="wm-track" id="dishMarquee"></div>
+  </div>
+</section>
+
+<!-- ─── CATALOG ───────────────────────────────────────── -->
+<div class="catalog-wrapper" id="catalogo">
+  <div id="catalog"></div>
+</div>
+
 <!-- ─── FOOTER ────────────────────────────────────────── -->
 <footer>
   <div class="footer-grid">
@@ -3116,7 +3129,7 @@
     </div>
     <div class="footer-col">
       <h3>Daily M</h3>
-      <a href="#catalogo">Mercado</a>
+      <a href="#catalogo">Platos para tu casa</a>
       <a href="#" onclick="abrirViandaPage('viandaCorpoPage'); return false;">Viandas Corpo</a>
       <a href="#" onclick="abrirViandaPage('viandaPlusPage'); return false;">Vianda Plus</a>
       <a href="#" onclick="abrirViandaPage('viandaAltaGamaPage'); return false;">Vianda Alta Gama</a>
@@ -3159,7 +3172,7 @@
     <button class="menu-close" onclick="cerrarMenu()" aria-label="Cerrar menú">×</button>
   </div>
   <div class="menu-group">
-    <h4>Mercado</h4>
+    <h4>Platos para tu casa</h4>
       <button onclick="menuIrA('todos')">Todos los platos</button>
       <button onclick="menuIrA('calientes')">Platos Calientes</button>
       <button onclick="menuIrA('entradas')">Entradas</button>
@@ -3168,7 +3181,7 @@
       <button onclick="menuIrA('postres')">Postres</button>
   </div>
   <div class="menu-group">
-    <h4>Viandas</h4>
+    <h4>Viandas para oficinas</h4>
       <button onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
       <button onclick="abrirViandaPage('viandaPlusPage')">Vianda Plus</button>
       <button onclick="abrirViandaPage('viandaAltaGamaPage')">Vianda Alta Gama</button>
@@ -3715,8 +3728,8 @@ function renderCatalog() {
 function setFilter(cat) {
   filtroActual = cat;
   renderCatalog();
-  document.querySelectorAll('.filter-pill').forEach(function(pill) {
-    pill.classList.toggle('active', pill.dataset.cat === cat);
+  document.querySelectorAll('.main-nav [data-cat]').forEach(function(link) {
+    link.classList.toggle('cat-on', link.dataset.cat === cat);
   });
 }
 
@@ -4337,7 +4350,11 @@ function initActiveNav() {
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting) {
+        const l = links[entry.target.id];
+        if (l) l.classList.remove('active');
+        return;
+      }
       Object.values(links).forEach(l => l.classList.remove('active'));
       const link = links[entry.target.id];
       if (link) link.classList.add('active');
@@ -4491,7 +4508,11 @@ function cerrarViandaPage() {
 function ajustarTopbarHeight() {
   const bar = document.querySelector('.top-bar');
   if (bar) document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+  const head = document.querySelector('.site-header');
+  if (head) document.documentElement.style.setProperty('--header-h', head.offsetHeight + 'px');
 }
+const headerEl = document.querySelector('.site-header');
+if (headerEl && 'ResizeObserver' in window) new ResizeObserver(ajustarTopbarHeight).observe(headerEl);
 const topbarEl = document.querySelector('.top-bar');
 if (topbarEl && 'ResizeObserver' in window) {
   // Se vuelve a medir solo ante cambios reales de tamaño (carga de fuentes, resize, texto que envuelve a otra línea)
