@@ -45,103 +45,6 @@
     /* Categoría oculta temporalmente — quitar la clase para volver a mostrarla */
     .hidden-cat { display: none !important; }
 
-    /* ─── LÍNEAS DE DAILY M (paneles que se expanden) ───── */
-    .lines-section { max-width: 1320px; margin: 0 auto; padding: 8px 32px 72px; }
-    .lines-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-    .lines-head .filters-title { margin: 0; }
-    .lines-head p { font-size: 14.5px; color: var(--gris-texto); }
-    .lines-panels { display: flex; gap: 16px; height: 360px; }
-    .wp-panel {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      border-radius: 24px;
-      overflow: hidden;
-      cursor: pointer;
-      isolation: isolate;
-      background: var(--negro);
-      transition: flex .6s cubic-bezier(.2,.7,.2,1);
-      outline: none;
-    }
-    .lines-panels .wp-panel:hover,
-    .lines-panels .wp-panel:focus-within { flex: 1.8; }
-    .wp-photos img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1.2s ease;
-    }
-    .wp-photos img.on { opacity: 1; animation: wp-zoom 7s linear forwards; }
-    @keyframes wp-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
-    .wp-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(18,16,26,.94) 0%, rgba(18,16,26,.5) 45%, rgba(18,16,26,.05) 100%);
-      transition: background .4s;
-    }
-    .wp-panel:hover .wp-shade { background: linear-gradient(to top, rgba(65,32,66,.95) 0%, rgba(18,16,26,.45) 55%, rgba(18,16,26,0) 100%); }
-    .wp-arrow {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      z-index: 2;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.3);
-      color: #fff;
-      backdrop-filter: blur(6px);
-      transition: background .3s, color .3s, transform .3s;
-    }
-    .wp-panel:hover .wp-arrow { background: var(--dorado); border-color: var(--dorado); color: var(--negro); transform: rotate(-45deg); }
-    .wp-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px; color: #fff; }
-    .wp-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dorado); }
-    .wp-title {
-      font-family: var(--font-title);
-      font-size: clamp(26px, 2.5vw, 36px);
-      font-weight: 700;
-      color: var(--crema);
-      line-height: 1.1;
-      margin: 8px 0 6px;
-      white-space: nowrap;
-    }
-    .wp-sub { font-size: 14.5px; line-height: 1.45; color: rgba(255,255,255,.82); max-width: 360px; }
-    .wp-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height .5s ease, opacity .4s ease, margin-top .4s ease;
-    }
-    .wp-panel:hover .wp-links,
-    .wp-panel:focus-within .wp-links { max-height: 160px; opacity: 1; margin-top: 16px; }
-    .wp-links button,
-    .wp-links a {
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.28);
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .wp-links button:hover,
-    .wp-links a:hover { background: var(--dorado); border-color: var(--dorado); color: var(--negro); }
-
     /* ─── PLATOS DESTACADOS (cinta en movimiento) ───── */
     .dish-strip {
       max-width: 1320px;
@@ -191,23 +94,10 @@
     .wm-item em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--bordo); }
 
     @media (prefers-reduced-motion: reduce) {
-      .wm-track, .wp-photos img.on { animation: none; }
-      .wp-panel { transition: none; }
+      .wm-track { animation: none; }
     }
 
     @media (max-width: 760px) {
-      .lines-section { padding: 0 16px 48px; }
-      .lines-panels { flex-direction: column; height: auto; gap: 12px; }
-      .wp-panel,
-      .lines-panels .wp-panel:hover,
-      .lines-panels .wp-panel:focus-within { flex: none; min-height: 250px; display: flex; align-items: flex-end; }
-      .wp-body { position: relative; padding: 100px 20px 20px; }
-      .wp-shade,
-      .wp-panel:hover .wp-shade { background: linear-gradient(to top, rgba(18,16,26,.95) 0%, rgba(18,16,26,.78) 55%, rgba(18,16,26,.15) 100%); }
-      .wp-title { font-size: 27px; }
-      .wp-links { max-height: none; opacity: 1; margin-top: 12px; }
-      .wp-links button, .wp-links a { padding: 8px 13px; font-size: 12.5px; }
-      .wp-arrow { width: 38px; height: 38px; top: 14px; right: 14px; }
       .dish-strip { padding: 0 16px; margin-top: 18px; }
       .wm-label { display: none; }
     }
@@ -2078,10 +1968,6 @@
     .cat-section { scroll-margin-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
     html { scroll-padding-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
 
-    /* Bloque de líneas (casa, oficina, eventos) debajo del carrusel */
-    .lines-section { padding-top: 40px; padding-bottom: 48px; }
-    @media (max-width: 680px) { .lines-section { padding-top: 28px; padding-bottom: 36px; } }
-
     /* Pestañas de viandas con una línea que explica cada opción */
     .vp-tab { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; }
     .vp-tab small { font-size: 11.5px; font-weight: 500; opacity: .72; margin-top: 2px; }
@@ -3199,70 +3085,6 @@
   <div class="carousel-dots" id="carouselDots"></div>
 </section>
 
-<!-- ─── LÍNEAS DE DAILY M ──────────────────────────────── -->
-<!-- Si agregás una categoría nueva al catálogo (ALL_CATS/CAT_LABELS), sumala también en el panel "Mercado" -->
-<section class="lines-section" id="lineas">
-  <div class="lines-head">
-    <p>Elegí cómo querés disfrutar nuestra cocina.</p>
-  </div>
-  <div class="lines-panels">
-    <article class="wp-panel" tabindex="0" role="link" aria-label="Platos para tu casa"
-             onclick="if (!event.target.closest('button, a')) { document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }) }"
-             onkeydown="if (event.key === 'Enter' && event.target === this) { document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }) }">
-      <div class="wp-photos" data-set="mercado"></div>
-      <div class="wp-shade"></div>
-      <span class="wp-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <div class="wp-body">
-        <span class="wp-eyebrow">Pedí por plato</span>
-        <h3 class="wp-title">Platos para tu casa</h3>
-        <p class="wp-sub">La comida real que estabas necesitando para tu casa.</p>
-        <div class="wp-links">
-          <button onclick="scrollToCat('calientes')">Platos Calientes</button>
-          <button onclick="scrollToCat('entradas')">Entradas</button>
-          <button onclick="scrollToCat('fuentes')">Fuentes para tu Evento</button>
-          <button onclick="scrollToCat('fondue')">Fondue</button>
-          <button onclick="scrollToCat('postres')">Postres</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="wp-panel" tabindex="0" role="link" aria-label="Viandas para oficinas"
-             onclick="if (!event.target.closest('button, a')) { abrirViandaPage('viandaCorpoPage') }"
-             onkeydown="if (event.key === 'Enter' && event.target === this) { abrirViandaPage('viandaCorpoPage') }">
-      <div class="wp-photos" data-set="corpo"></div>
-      <div class="wp-shade"></div>
-      <span class="wp-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <div class="wp-body">
-        <span class="wp-eyebrow">Menú semanal</span>
-        <h3 class="wp-title">Viandas para oficinas</h3>
-        <p class="wp-sub">Una nueva manera de comer todos los días.</p>
-        <div class="wp-links">
-          <button onclick="abrirViandaPage('viandaCorpoPage')">Vianda Corpo</button>
-          <button onclick="abrirViandaPage('viandaPlusPage')">Vianda Plus</button>
-          <button onclick="abrirViandaPage('viandaAltaGamaPage')">Vianda Alta Gama</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="wp-panel" tabindex="0" role="link" aria-label="Mariana Pagés"
-             onclick="if (!event.target.closest('button, a')) { window.open('https://marianapages.com/', '_blank') }"
-             onkeydown="if (event.key === 'Enter' && event.target === this) { window.open('https://marianapages.com/', '_blank') }">
-      <div class="wp-photos" data-set="eventos"></div>
-      <div class="wp-shade"></div>
-      <span class="wp-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <div class="wp-body">
-        <span class="wp-eyebrow">Eventos</span>
-        <h3 class="wp-title">Mariana Pagés</h3>
-        <p class="wp-sub">Catering para eventos sociales y corporativos.</p>
-        <div class="wp-links">
-          <a href="https://marianapages.com/" target="_blank" rel="noopener">Cotizá tu evento</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
 <!-- ─── PLATOS DESTACADOS (cinta en movimiento) ─────────── -->
 <section class="dish-strip" aria-label="Platos destacados">
   <span class="wm-label">Platos<br>destacados</span>
@@ -3641,33 +3463,6 @@ function mezclar(lista) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-// ══════════════════════════════════════════════════════════
-//  🧭  LÍNEAS DE DAILY M (paneles con fotos que rotan)
-// ══════════════════════════════════════════════════════════
-function initLineas() {
-  const conFoto = PRODUCTOS.filter(p => p.imagen);
-  const sets = {
-    corpo:   VIANDAS_CORPO.map(v => v.imagen),
-    mercado: mezclar(conFoto.filter(p => p.categoria !== 'fuentes')).slice(0, 6).map(p => p.imagen),
-    eventos: mezclar(conFoto.filter(p => p.categoria === 'fuentes')).slice(0, 6).map(p => p.imagen),
-  };
-  document.querySelectorAll('.wp-photos').forEach(function(cont, n) {
-    const fotos = sets[cont.dataset.set] || [];
-    cont.innerHTML = fotos.map((f, i) => `<img src="${foto(f)}" alt=""${i === 0 ? ' class="on"' : ''}>`).join('');
-    const imgs = cont.querySelectorAll('img');
-    if (imgs.length < 2) return;
-    let actual = 0;
-    // cada panel arranca desfasado para que no cambien los tres juntos
-    setTimeout(function() {
-      setInterval(function() {
-        imgs[actual].classList.remove('on');
-        actual = (actual + 1) % imgs.length;
-        imgs[actual].classList.add('on');
-      }, 4200);
-    }, n * 1400);
-  });
 }
 
 // ══════════════════════════════════════════════════════════
@@ -4699,7 +4494,6 @@ renderViandaCorpo();
 renderViandaAltaGama();
 renderViandaPlus();
 initCarousel();
-initLineas();
 initDestacados();
 initActiveNav();
 ajustarTopbarHeight();
