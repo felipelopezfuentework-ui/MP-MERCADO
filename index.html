@@ -3655,16 +3655,130 @@ function normalizarTexto(str) {
   return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
+// ─── BUSCADOR: encuentra lo exacto y también lo parecido ───
+// Palabras que se consideran parecidas entre sí. Para sumar más, agregalas en minúscula y sin acentos.
+// No poner acá "celíaco", "sin tacc", "vegano" ni alergias: eso tiene que confirmarlo la cocina.
+const PALABRAS_PARECIDAS = [
+  ['pescado', 'pesca', 'salmon', 'ceviche', 'tiradito', 'gravlax', 'crab', 'cangrejo', 'langostinos', 'marisco', 'sushi'],
+  ['carne', 'ternera', 'lomo', 'bondiola', 'cerdo', 'peceto', 'vitel', 'albondiga', 'albondiguitas', 'milanesa', 'milanesitas', 'bolognesa'],
+  ['pollo', 'chicken'],
+  ['pasta', 'canelones', 'lasagna', 'malfatis', 'fideos', 'ravioles', 'noquis', 'sorrentinos'],
+  ['arroz', 'risotto', 'orzotto'],
+  ['torta', 'carrot', 'slab', 'pie', 'tarta', 'cheesecake', 'budin'],
+  ['tarta', 'quiche', 'tortilla'],
+  ['helado', 'mousse', 'tiramisu', 'marquise'],
+  ['verdura', 'vegetales', 'espinaca', 'morrones', 'calabaza', 'berenjena'],
+  ['queso', 'brie', 'burratinas', 'labneh', 'roquefort', 'mozzarella', 'cheddar', 'ricotta'],
+  ['papa', 'batata', 'boniato'],
+  ['hongos', 'champignon', 'portobello', 'setas'],
+  ['curry', 'masala', 'thai', 'satay', 'picante', 'indio'],
+  ['mexicano', 'tacos', 'taquitos', 'fajitas', 'quesadillas', 'burrito', 'nachos'],
+  ['guiso', 'lentejas', 'estofado', 'cazuela'],
+  ['dip', 'hummus', 'muhamara', 'babaganoush', 'labneh', 'untable'],
+  ['panqueque', 'crepes'],
+  ['carpaccio', 'tiradito'],
+  ['jamon', 'panceta', 'fiambre'],
+];
+const PALABRAS_IGNORADAS = ['de', 'del', 'la', 'las', 'el', 'los', 'con', 'sin', 'para', 'por', 'en', 'al', 'un', 'una', 'tu', 'y', 'o', 'a'];
+const MAX_PARECIDOS = 10;
+
+function separarPalabras(texto) {
+  return normalizarTexto(texto).split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// Saca el plural: "tortillas" → "tortilla"
+function singular(palabra) {
+  return palabra.length > 4 ? palabra.replace(/s$/, '') : palabra;
+}
+
+// Deja igual lo que suena igual: "kesadiya" = "quesadilla", "milaneza" = "milanesa"
+function comoSuena(palabra) {
+  return singular(palabra)
+    .replace(/qu/g, 'k').replace(/c(?=[ei])/g, 's').replace(/ch/g, 'x').replace(/c/g, 'k')
+    .replace(/ll/g, 'y').replace(/z/g, 's').replace(/v/g, 'b').replace(/h/g, '').replace(/(.)\1/g, '$1');
+}
+
+// Cantidad de letras distintas entre dos palabras
+function letrasDistintas(a, b) {
+  let fila = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    for (let j = 1; j <= b.length; j++) {
+      nueva[j] = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    fila = nueva;
+  }
+  return fila[b.length];
+}
+
+// ¿Es la misma palabra con un error de tipeo?
+function casiIgual(escrita, real) {
+  if (escrita.length < 4 || real.length < 4) return false;
+  const a = comoSuena(escrita), b = comoSuena(real);
+  if (a === b) return true;
+  if (a[0] !== b[0]) return false;
+  const tolerancia = a.length >= 7 && b.length >= 6 ? 2 : 1;
+  if (letrasDistintas(a, b) <= tolerancia) return true;
+  return a.length >= 6 && b.length > a.length && letrasDistintas(a, b.slice(0, a.length)) <= tolerancia;
+}
+
+function buscarPlatos(texto) {
+  const frase = normalizarTexto(texto.trim());
+  const todas = separarPalabras(texto);
+  const utiles = todas.filter(w => !PALABRAS_IGNORADAS.includes(w));
+  const palabras = (utiles.length ? utiles : todas).map(singular);
+  const platos = PRODUCTOS.filter(p => !CATEGORIAS_OCULTAS.includes(p.categoria)).map(p => ({
+    p,
+    nombre: normalizarTexto(p.nombre),
+    enNombre: separarPalabras(p.nombre),
+    enTexto: separarPalabras(p.descripcion || ''),
+    enCategoria: separarPalabras(CAT_LABELS[p.categoria]),
+  }));
+  const empieza = (lista, w) => lista.some(x => x.startsWith(w));
+
+  const criterios = palabras.map(w => {
+    const existe = platos.some(d => d.nombre.includes(w) || empieza(d.enCategoria, w));
+    const grupos = w.length < 4 ? [] : PALABRAS_PARECIDAS.filter(g =>
+      g.some(t => t.startsWith(w) || singular(t) === w || (!existe && casiIgual(w, t))));
+    return { w, existe, parecidas: grupos.flat().map(singular) };
+  });
+
+  const exactos = [], parecidos = [];
+  platos.forEach(d => {
+    const directo = d.nombre.includes(frase) || (palabras.length > 0 &&
+      palabras.every(w => d.nombre.includes(w) || (w.length >= 3 && empieza(d.enCategoria, w))));
+    if (directo) { exactos.push(d.p); return; }
+    let puntos = 0;
+    criterios.forEach(c => {
+      if (c.w.length < 3) return;
+      if (d.nombre.includes(c.w)) puntos += 5;
+      else if (!c.existe && d.enNombre.some(x => casiIgual(c.w, x))) puntos += 4;
+      else if (empieza(d.enTexto, c.w)) puntos += 3;
+      else if (c.parecidas.some(t => empieza(d.enNombre, t))) puntos += 2;
+    });
+    if (puntos) parecidos.push({ p: d.p, puntos });
+  });
+  parecidos.sort((a, b) => b.puntos - a.puntos);
+
+  // Secciones sin platos cargados (como Fondue) que igual se pueden buscar por su nombre
+  const secciones = SECCIONES_VACIAS_VISIBLES.filter(cat => !CATEGORIAS_OCULTAS.includes(cat) &&
+    palabras.some(w => w.length >= 3 && separarPalabras(CAT_LABELS[cat]).some(x => x.startsWith(w) || casiIgual(w, x))));
+
+  return { exactos, parecidos: parecidos.slice(0, MAX_PARECIDOS).map(x => x.p), secciones };
+}
+
 function renderCatalog() {
   const CATS = filtroActual === 'todos' ? ALL_CATS : [filtroActual];
-  const busqueda = normalizarTexto(busquedaActual.trim());
+  const busqueda = busquedaActual.trim();
+  const encontrados = busqueda ? buscarPlatos(busqueda) : null;
   let huboResultados = false;
 
   const html = CATS.map(cat => {
     let lista = PRODUCTOS.filter(p => p.categoria === cat);
-    if (busqueda) lista = lista.filter(p => normalizarTexto(p.nombre).includes(busqueda));
-    if (!lista.length && (busqueda || !SECCIONES_VACIAS_VISIBLES.includes(cat))) return '';
-    if (lista.length) huboResultados = true;
+    if (busqueda) lista = lista.filter(p => encontrados.exactos.includes(p));
+    const seccionesVacias = busqueda ? encontrados.secciones : SECCIONES_VACIAS_VISIBLES;
+    if (!lista.length && !seccionesVacias.includes(cat)) return '';
+    huboResultados = true;
     const oculta = CATEGORIAS_OCULTAS.includes(cat);
     const contenido = lista.length
       ? `<div class="catalog">${lista.map(tarjetaHTML).join('')}</div>`
@@ -3681,12 +3795,29 @@ function renderCatalog() {
       </div>`;
   }).join('');
 
-  document.getElementById("catalog").innerHTML = (busqueda && !huboResultados)
-    ? '<p class="search-no-results">No se encontraron platos</p>'
-    : html;
+  let parecidosHTML = '';
+  if (busqueda && encontrados.parecidos.length) {
+    parecidosHTML = `
+      <div class="cat-section" id="cat-parecidos">
+        <div class="cat-section-head">
+          <h2 class="cat-section-title">${huboResultados ? 'También te puede gustar' : 'Platos parecidos a lo que buscás'}</h2>
+        </div>
+        <div class="catalog">${encontrados.parecidos.map(tarjetaHTML).join('')}</div>
+      </div>`;
+  }
+
+  document.getElementById("catalog").innerHTML = (html + parecidosHTML)
+    || '<p class="search-no-results">No se encontraron platos</p>';
 }
 
 function setFilter(cat) {
+  // al elegir una categoría se limpia lo que estaba escrito en el buscador
+  busquedaActual = '';
+  document.getElementById('searchInput').value = '';
+  marcarFiltro(cat);
+}
+
+function marcarFiltro(cat) {
   filtroActual = cat;
   renderCatalog();
   document.querySelectorAll('.main-nav [data-cat]').forEach(function(link) {
@@ -3696,7 +3827,9 @@ function setFilter(cat) {
 
 function setBusqueda(valor) {
   busquedaActual = valor;
-  renderCatalog();
+  // se busca en todo el menú, no solo en la categoría abierta
+  if (valor.trim() && filtroActual !== 'todos') marcarFiltro('todos');
+  else renderCatalog();
 }
 
 function scrollToCat(cat) {
