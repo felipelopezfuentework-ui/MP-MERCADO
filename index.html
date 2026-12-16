@@ -2078,7 +2078,7 @@
     .cat-section { scroll-margin-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
     html { scroll-padding-top: calc(var(--header-h, 150px) + var(--topbar-h) + 16px); }
 
-    /* Bloque "¿Para tu casa o para tu oficina?" debajo del carrusel */
+    /* Bloque de líneas (casa, oficina, eventos) debajo del carrusel */
     .lines-section { padding-top: 40px; padding-bottom: 48px; }
     @media (max-width: 680px) { .lines-section { padding-top: 28px; padding-bottom: 36px; } }
 
@@ -3131,6 +3131,7 @@
     <a href="#" data-cat="todos" class="cat-on" onclick="menuIrA('todos'); return false;">Todo el menú</a>
     <a href="#" data-cat="calientes" onclick="menuIrA('calientes'); return false;">Platos Calientes</a>
     <a href="#" data-cat="entradas" onclick="menuIrA('entradas'); return false;">Entradas</a>
+    <a href="#" data-cat="fuentes" onclick="menuIrA('fuentes'); return false;">Fuentes para tu Evento</a>
     <a href="#" data-cat="fondue" onclick="menuIrA('fondue'); return false;">Fondue</a>
     <a href="#" data-cat="postres" onclick="menuIrA('postres'); return false;">Postres</a>
     <a href="#" onclick="abrirViandaPage('navidadPage'); return false;">Navidad y Año Nuevo</a>
@@ -3178,7 +3179,7 @@
       <div class="slide-content">
         <div class="slide-eyebrow">Para recibir</div>
         <h2 class="slide-title">Entradas que<br>abren el apetito</h2>
-        <p class="slide-sub">Bocados listos para servir en tu próxima reunión.</p>
+        <p class="slide-sub">Bocados y fuentes listas para servir en tu próxima reunión.</p>
         <button class="slide-btn" onclick="scrollToCat('entradas')">Ver platos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="slide-plate"><img data-foto="Fotos Final/CARPACCIO DE LOMO MARMOL DEF.png" alt=""></div>
@@ -3202,7 +3203,6 @@
 <!-- Si agregás una categoría nueva al catálogo (ALL_CATS/CAT_LABELS), sumala también en el panel "Mercado" -->
 <section class="lines-section" id="lineas">
   <div class="lines-head">
-    <h2 class="filters-title">¿Para tu casa o para tu oficina?</h2>
     <p>Elegí cómo querés disfrutar nuestra cocina.</p>
   </div>
   <div class="lines-panels">
@@ -3219,6 +3219,7 @@
         <div class="wp-links">
           <button onclick="scrollToCat('calientes')">Platos Calientes</button>
           <button onclick="scrollToCat('entradas')">Entradas</button>
+          <button onclick="scrollToCat('fuentes')">Fuentes para tu Evento</button>
           <button onclick="scrollToCat('fondue')">Fondue</button>
           <button onclick="scrollToCat('postres')">Postres</button>
         </div>
@@ -3334,6 +3335,7 @@
       <button onclick="menuIrA('todos')">Todos los platos</button>
       <button onclick="menuIrA('calientes')">Platos Calientes</button>
       <button onclick="menuIrA('entradas')">Entradas</button>
+      <button onclick="menuIrA('fuentes')">Fuentes para tu Evento</button>
       <button onclick="menuIrA('fondue')">Fondue</button>
       <button onclick="menuIrA('postres')">Postres</button>
   </div>
@@ -3644,32 +3646,12 @@ function mezclar(lista) {
 // ══════════════════════════════════════════════════════════
 //  🧭  LÍNEAS DE DAILY M (paneles con fotos que rotan)
 // ══════════════════════════════════════════════════════════
-// Fotos que rotan en el panel "Eventos"
-const FOTOS_EVENTOS = [
-  "Fotos Final/Fuente de vegetales grillados.jpg",
-  "Fotos Final/FUENTE DE BURRATINAS MARMOL DEF.png",
-  "Fotos Final/FUENTE DE MORRONES  CONFITADOS MARMOL DEF.png",
-  "Fotos Final/FUENTE VITEL TONEE MARMOL DEF .png",
-  "Fotos Final/FUENTE DE SALMON CURADO MARMOL DEF.png",
-  "Fotos Final/Fuente de ENSALADA CAPRESSE MARMOL DEF.png",
-  "Fotos Final/Fuente de ceviche.jpg",
-  "Fotos Final/Fuente de queso brie con chutney de peras y frutas secas.jpg",
-  "Fotos Final/Fuente babaganoush de remolacha.jpg",
-  "Fotos Final/Fuente ensalada de peras y roquefort.jpg",
-  "Fotos Final/Fuente de hummus de garbanzos.jpg",
-  "Fotos Final/Fuente de muhamara.jpg",
-  "Fotos Final/Fuente de gravlax con labneh.jpg",
-  "Fotos Final/HONGS GRILLADOS CON TOMILLO .png",
-  "Fotos Final/FUENTE DE ENSALADA DE MELON CON JAMON MARMOL DEF.png",
-  "Fotos Final/FUENTE DE LABNEH CON CHERRYS CONFITADOS MARMOL F DEF.png",
-];
-
 function initLineas() {
   const conFoto = PRODUCTOS.filter(p => p.imagen);
   const sets = {
     corpo:   VIANDAS_CORPO.map(v => v.imagen),
-    mercado: mezclar(conFoto).slice(0, 6).map(p => p.imagen),
-    eventos: mezclar(FOTOS_EVENTOS).slice(0, 6),
+    mercado: mezclar(conFoto.filter(p => p.categoria !== 'fuentes')).slice(0, 6).map(p => p.imagen),
+    eventos: mezclar(conFoto.filter(p => p.categoria === 'fuentes')).slice(0, 6).map(p => p.imagen),
   };
   document.querySelectorAll('.wp-photos').forEach(function(cont, n) {
     const fotos = sets[cont.dataset.set] || [];
@@ -3810,6 +3792,24 @@ const PRODUCTOS = [
   { id: 44, nombre: "Paté de foie con tostadas de focaccia", categoria: "entradas", presentacion: "200 g aprox", precio: 17250, descripcion: "Delicado paté de foie servido con tostaditas de focaccia artesanal.", emoji: "🍞", imagen: "Fotos Final/Paté de foie con tostadas de focaccia.jpg" },
   { id: 45, nombre: "Tiradito de pesca del día con salsa de maracuyá", categoria: "entradas", presentacion: "100 g aprox", precio: 16100, descripcion: "Finas láminas de pesca fresca con una fresca salsa de maracuyá y cítricos.", emoji: "🐟", imagen: "Fotos Final/Tiradito de pesca del día con salsa de maracuyá.jpg", packaging: "Bolsa de vacío" },
   { id: 46, nombre: "Tiradito de salmón con vinagreta de alcaparras", categoria: "entradas", presentacion: "100 g aprox", precio: 18400, descripcion: "Salmón fresco laminado, acompañado con vinagreta de alcaparras, limón y hierbas.", emoji: "🐟", imagen: "Fotos Final/CARPACCIO DE SALMON MARMOL DEF.png", packaging: "Bolsa de vacío" },
+
+  // ── FUENTES ───────────────────────────────────────────
+  { id: 52, nombre: "Fuente de vegetales grillados", categoria: "fuentes", presentacion: "2 KG", precio: 41400, descripcion: "Selección de vegetales de estación grillados con aceite de oliva y hierbas frescas.", emoji: "🥒", imagen: "Fotos Final/Fuente de vegetales grillados.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 53, nombre: "Fuente de burratinas", categoria: "fuentes", presentacion: "1 kg aprox", precio: 80500, descripcion: "Burratinas frescas acompañadas de jamón crudo, tomates, pesto y aceite de oliva extra virgen.", emoji: "🧀", imagen: "Fotos Final/FUENTE DE BURRATINAS MARMOL DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 54, nombre: "Fuente de morrones confitados", categoria: "fuentes", presentacion: "1 KG", precio: 42000, descripcion: "Morrones asados lentamente, confitados en aceite de oliva con ajo y hierbas.", emoji: "🫑", imagen: "Fotos Final/FUENTE DE MORRONES  CONFITADOS MARMOL DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 55, nombre: "Fuente vitel toné", categoria: "fuentes", presentacion: "1 KG", precio: 69000, descripcion: "Láminas de peceto con la clásica salsa de atún, anchoas y alcaparras, y un delicado toque de mostaza.", emoji: "🍖", imagen: "Fotos Final/FUENTE VITEL TONEE MARMOL DEF .png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 56, nombre: "Fuente de salmón curado", categoria: "fuentes", presentacion: "1 KG", precio: 57500, descripcion: "Salmón curado casero, servido con crema de quesos, alcaparras y eneldo.", emoji: "🐟", imagen: "Fotos Final/FUENTE DE SALMON CURADO MARMOL DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 57, nombre: "Fuente ensalada capresse", categoria: "fuentes", presentacion: "1 KG", precio: 69000, descripcion: "Tomates frescos, mozzarella fior di latte, albahaca, reducción balsámica y aceite de oliva extra virgen.", emoji: "🍅", imagen: "Fotos Final/Fuente de ENSALADA CAPRESSE MARMOL DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 58, nombre: "Fuente de Ceviche", categoria: "fuentes", presentacion: "", precio: 57500, descripcion: "Ceviche de pesca del día, con leche de tigre, boniatos y maíz cancha", emoji: "🐟", imagen: "Fotos Final/Fuente de ceviche.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 59, nombre: "Fuente Queso Brie con chutney de peras y frutas secas", categoria: "fuentes", presentacion: "", precio: 57500, descripcion: "Horma de queso brie con salsa agridulce y especiada de peras", emoji: "🧀", imagen: "Fotos Final/Fuente de queso brie con chutney de peras y frutas secas.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 60, nombre: "Fuente babaganoush de remolacha", categoria: "fuentes", presentacion: "", precio: 40250, descripcion: "Puré de berenjenas y remolachas asadas, limón, tahini y oliva", emoji: "🍆", imagen: "Fotos Final/Fuente babaganoush de remolacha.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 61, nombre: "Fuente ensalada de peras y roquefort", categoria: "fuentes", presentacion: "", precio: 34500, descripcion: "Rúcula y escarola fina, peras doradas, queso azul desgranado y nueces garrapiñadas", emoji: "🍐", imagen: "Fotos Final/Fuente ensalada de peras y roquefort.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 62, nombre: "Fuente de hummus de garbanzos", categoria: "fuentes", presentacion: "", precio: 40250, descripcion: "Puré de garbanzos, tahini, limón y pimientos", emoji: "🧆", imagen: "Fotos Final/Fuente de hummus de garbanzos.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 63, nombre: "Fuente de muhamara", categoria: "fuentes", presentacion: "", precio: 40250, descripcion: "Puré de morrones asados, nueces y oliva", emoji: "🫑", imagen: "Fotos Final/Fuente de muhamara.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 64, nombre: "Fuente de gravlax con labneh", categoria: "fuentes", presentacion: "", precio: 57500, descripcion: "Salmón curado al estilo nórdico, queso cremoso, limón y eneldo", emoji: "🐟", imagen: "Fotos Final/Fuente de gravlax con labneh.jpg", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 65, nombre: "Fuente de hongos grillados con tomillo", categoria: "fuentes", presentacion: "", precio: 40250, descripcion: "Hongos grillados con aceite de oliva y tomillo fresco", emoji: "🍄", imagen: "Fotos Final/HONGS GRILLADOS CON TOMILLO .png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 66, nombre: "Fuente de ensalada de melón con jamón", categoria: "fuentes", presentacion: "", precio: 69000, descripcion: "Melón fresco en láminas con jamón crudo", emoji: "🍈", imagen: "Fotos Final/FUENTE DE ENSALADA DE MELON CON JAMON MARMOL DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
+  { id: 67, nombre: "Fuente de labneh con cherrys confitados", categoria: "fuentes", presentacion: "", precio: 57500, descripcion: "Queso labneh cremoso con tomates cherry confitados y aceite de oliva", emoji: "🍅", imagen: "Fotos Final/FUENTE DE LABNEH CON CHERRYS CONFITADOS MARMOL F DEF.png", packaging: "Fuente de losa blanca (reutilizable, a devolver por el cliente)" },
 ];
 
 // ══════════════════════════════════════════════════════════
@@ -3819,16 +3819,19 @@ const CAT_LABELS = {
   todos:        "Todos",
   calientes:    "Platos Calientes",
   entradas:     "Entradas",
+  fuentes:      "Fuentes para tu Evento",
   fondue:       "Fondue",
   postres:      "Postres",
 };
 
 // Texto fino y elegante que aparece debajo del título de ciertas categorías, antes de los platos
 const CAT_TAGLINES = {
+  fuentes: "Asesoramos en la planificación y presentación de tu evento. Consultanos para diseñar una propuesta a medida.",
 };
 
 // Bajada que aparece debajo del título de ciertas categorías
 const CAT_SUBTITULOS = {
+  fuentes: "Nuestras fuentes son propias y llegan a tu casa listas para presentar. Una vez finalizado el evento, coordinamos juntos la devolución.",
 };
 
 // Contenido a mostrar cuando una categoría no tiene productos todavía
@@ -3847,7 +3850,7 @@ const carrito = {}; // { [productoId]: cantidadEnCarrito }
 // ══════════════════════════════════════════════════════════
 //  🎨  RENDER CATÁLOGO (agrupado por categoría, con filtro)
 // ══════════════════════════════════════════════════════════
-const ALL_CATS = ['calientes', 'entradas', 'fondue', 'postres'];
+const ALL_CATS = ['calientes', 'entradas', 'fuentes', 'fondue', 'postres'];
 const CATEGORIAS_OCULTAS = []; // quitar de esta lista para volver a mostrar la categoría
 const SECCIONES_VACIAS_VISIBLES = ['fondue']; // categorías sin productos que igual muestran su sección (para que el CTA tenga a dónde ir)
 let filtroActual = 'todos';
